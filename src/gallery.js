@@ -1,4 +1,5 @@
 import { projects, projectTypes } from "./projects.js";
+import { finals, finalPreview } from "./finals.js";
 
 // projectTypes is listed in course order, so a higher index is a more recent collection.
 const typeOrder = new Map(projectTypes.map(({ id }, index) => [id, index]));
@@ -24,11 +25,35 @@ const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => (
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
 })[character]);
 
+const finalCard = ({ student, title, slides, app, appLabel = "App" }, index) => {
+  const name = title ?? "Final project";
+  const primary = app ?? slides;
+  const action = (href, label, missing) => href
+    ? `<a class="final-action" href="${escapeHtml(href)}" target="_blank" rel="noreferrer" aria-label="${escapeHtml(`${label}: ${name} by ${student}`)} (new tab)">${escapeHtml(label)}</a>`
+    : `<span class="final-action is-missing">${missing}</span>`;
+  return `
+    <li class="final-card">
+      <a class="project-image final-image" href="${escapeHtml(primary)}" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true">
+        <span class="final-fallback">${escapeHtml(name)}</span>
+        <img src="${finalPreview(student)}" alt="" width="1440" height="900" loading="${index < 3 ? "eager" : "lazy"}" decoding="async" />
+      </a>
+      <div class="final-caption">
+        <h3>${escapeHtml(name)}</h3>
+        <p class="final-student">${escapeHtml(student)}</p>
+      </div>
+      <div class="final-actions">
+        ${action(slides, "Presentation", "No deck submitted")}
+        ${action(app, appLabel, "No public app")}
+      </div>
+    </li>`;
+};
+
 export const galleryMarkup = `
   <div class="work-toolbar">
     <div class="work-views" role="group" aria-label="Browse student work">
       <button type="button" data-view="students" aria-pressed="true">Student sites</button>
       <button type="button" data-view="projects" aria-pressed="false">Projects</button>
+      <button type="button" data-view="finals" aria-pressed="false">Final projects</button>
     </div>
     <div class="gallery-filters" hidden>
       <div class="week-control">
@@ -46,6 +71,15 @@ export const galleryMarkup = `
     </div>
     <ul class="project-grid" aria-labelledby="gallery-title"></ul>
   </div>
+  <div class="final-gallery" hidden>
+    <div class="gallery-heading">
+      <h2 id="finals-title">Final projects</h2>
+      <p class="final-count">${finals.length} projects · Presented December 11, 2026</p>
+    </div>
+    <ul class="final-grid" aria-labelledby="finals-title">
+      ${[...finals].sort((a, b) => a.student.localeCompare(b.student, "en")).map(finalCard).join("")}
+    </ul>
+  </div>
 `;
 
 export function initGallery(students) {
@@ -60,10 +94,21 @@ export function initGallery(students) {
   let view = "students";
   let selectedType = "all";
 
+  const finalGallery = document.querySelector(".final-gallery");
+  finalGallery.querySelectorAll("img").forEach((image) => {
+    const markMissing = () => {
+      image.hidden = true;
+      image.closest(".final-image").classList.add("has-missing-preview");
+    };
+    if (image.complete && !image.naturalWidth) markMissing();
+    else image.addEventListener("error", markMissing, { once: true });
+  });
+
   const render = () => {
     const showProjects = view === "projects";
     gallery.hidden = !showProjects;
-    directory.hidden = showProjects;
+    finalGallery.hidden = view !== "finals";
+    directory.hidden = view !== "students";
     document.querySelector(".gallery-filters").hidden = !showProjects;
     document.querySelector(".site-preview").classList.remove("is-visible");
     viewButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.view === view)));
@@ -162,7 +207,7 @@ export function initGallery(students) {
     const params = new URLSearchParams(window.location.search);
     const requestedView = params.get("view");
     // Keep shared week links opening their gallery, while the homepage defaults to the directory.
-    view = requestedView === "students" ? "students"
+    view = requestedView === "students" || requestedView === "finals" ? requestedView
       : requestedView === "projects" || params.has("week") || params.has("type") ? "projects" : "students";
     const requestedWeek = params.get("week");
     const requestedType = params.get("type");

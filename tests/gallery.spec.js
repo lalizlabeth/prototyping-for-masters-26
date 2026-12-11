@@ -219,3 +219,18 @@ test("arcade collection shows each shared project once, while all projects keeps
     await expect(card.locator(".project-link")).toHaveAttribute("href", project.path);
   }
 });
+
+test("final projects tab lists every submission with presentation and app links", async ({ page }) => {
+  const { finals } = await import("../src/finals.js");
+  for (const { student } of finals) expect(students.some(({ name }) => name === student)).toBe(true);
+  await page.goto("/");
+  await page.getByRole("button", { name: "Final projects" }).click();
+  await expect(page).toHaveURL(/view=finals/);
+  await expect(page.getByRole("heading", { name: "Final projects", level: 2 })).toBeVisible();
+  await expect(page.locator(".student-list")).toBeHidden();
+  await expect(page.locator(".final-card")).toHaveCount(finals.length);
+  await expect(page.locator("a.final-action", { hasText: "Presentation" })).toHaveCount(finals.filter(({ slides }) => slides).length);
+  await expect(page.locator(".final-action.is-missing")).toHaveCount(finals.filter(({ slides, app }) => !slides || !app).length);
+  await page.reload();
+  await expect(page.locator(".final-gallery")).toBeVisible();
+});

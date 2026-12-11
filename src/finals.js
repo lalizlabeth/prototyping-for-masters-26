@@ -1,0 +1,37 @@
+// Final projects from the Notion "Submit your project" form (exported December 11, 2026).
+// Titles come from each app's page title or deck name. First submission kept for duplicates; localhost and Expo-only app links omitted.
+export const finalPreview = (student) => `/previews/finals/${student.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "")}.jpg`;
+
+export const finals = [
+  { student: "Caoyun Xu (Zoe)", title: "First Note", slides: "https://www.figma.com/deck/mjXCXzkfCGBsKL9sQm7ZsV", app: "https://first-note-live.vercel.app/" },
+  { student: "Carnycia Royce", title: "A440", slides: "https://www.figma.com/deck/Mn39Mudci5wj9GmbmDOQyK", app: "https://a440.vercel.app/" },
+  { student: "Ethan Wise", title: "Lantana", slides: "https://www.figma.com/deck/DJ3vJE5o6eLqXTgRMcSTtl", app: "https://brand-workspace-two.vercel.app" },
+  { student: "Heran Cui (Bruce)", title: "Ease", slides: "https://www.figma.com/deck/HhAETvLhKsjVvjaKxct8Hh", app: "https://ease-iota.vercel.app/" },
+  { student: "Hoi Kin Chan (Matthew)", title: "Set Edit", slides: "https://www.figma.com/deck/91wCPcYqvdwdOFi2IKqFai", app: "https://set-edit.vercel.app/" },
+  { student: "Jiaqi Yuan", title: "Plot Twist!", slides: "https://www.figma.com/deck/MhFLkrr5gyI1IR0Gr7Jc6l", app: "https://plot-twist-rho-dusky.vercel.app/" },
+  { student: "Jochi Yu", title: "Move Along", slides: "https://www.figma.com/make/80K5ipxZvpbcxrHkaF6sgF/MOVE-ALONG-%E2%80%93-interactive-prototype", app: "https://move-along-eight.vercel.app" },
+  { student: "Letian Tian", title: "Echo", slides: "https://www.figma.com/deck/qz8e9qFl8S8qc0cSGmlgdr", app: "https://echo-gamma-beige.vercel.app/" },
+  { student: "Michelle Wong", title: "Offcycle", slides: "https://www.figma.com/deck/3w0HkvjpuHF0Idz4w8Xtba", app: "https://nyc-recycling-finder.vercel.app/" },
+  { student: "Mingtai Sun", title: "FreshDate", slides: "https://www.figma.com/deck/tOaH4z4lHWACyxNj2ZA3xU", app: "https://final-projectt-red.vercel.app" },
+  { student: "Minju Jang", title: "Tick Talk", slides: "https://www.figma.com/deck/jzmbdCQKxJarW6QCpCg4y2", app: "https://minjujang-prototyping.vercel.app/prototypes/tick-talk" },
+  { student: "Qianyi Ma (Kate)", title: "Afterform", slides: "https://www.figma.com/deck/qiBR3sGbBeBvAjn0M3DFr9", app: "https://afterform-five.vercel.app/" },
+  { student: "Ruyi Wang", title: "Build Your Fridge", slides: "https://www.figma.com/deck/gDbFX5epvRQ68AoDOGXEex" },
+  { student: "Ryan Page", title: "Oracle", slides: "https://www.figma.com/deck/6dPqhkTnXJzgMJFioCgf20", app: "https://oracle-nu-flame.vercel.app" },
+  { student: "Sasha Shafran", title: "Door", slides: "https://www.figma.com/deck/rOcSUJ9DgaNOSlJ2V3ff8C", app: "https://door-iota.vercel.app/" },
+  { student: "Sean Wiseman", title: "Cairn", slides: "https://www.figma.com/deck/qkVyRCNzVJTOu3PAQTg2fm", app: "https://drive.google.com/file/d/1166UgvAkNkFZQDVo5xfoiuvY-MeZa9IB/view?usp=drive_link", appLabel: "Video walkthrough" },
+  { student: "Shuotong Huang (Tiffany)", title: "Manifest Inc.", slides: "https://www.figma.com/deck/C11ngsGmr8h17NkXHDLAOy", app: "https://manifest-store-gamma.vercel.app/" },
+  { student: "Siyue Zhong", title: "Lid Off", slides: "https://www.figma.com/deck/90wRhtb0EvXvjfReanNXiD", app: "https://lid-off.vercel.app" },
+  { student: "Stephen Grant (Mac)", title: "Match House", app: "https://app.matchhousenewyork.com" },
+  { student: "Taiyang Zhang (Sunshine)", title: "Where Did I Put It?", slides: "https://www.figma.com/deck/YyEHY2Z1XrSqkRVxlVFmRM", app: "https://where-did-i-put-it-three.vercel.app" },
+  { student: "Tinglan Huang (Alanis)", title: "Focal", slides: "https://www.figma.com/deck/VacnG1xM1PCm9do5EgYTrv", app: "https://focal-nyc.vercel.app" },
+  { student: "Vivan Nadkarni", title: "Fabric Cipher", slides: "https://www.figma.com/deck/bCgpljGabzd92jD5wbllv3" },
+  { student: "Wenying Zhu", title: "BloomCraft", slides: "https://www.figma.com/deck/KzgG0XjYiifdMkJSKFESnW", app: "https://flower-ebon-six.vercel.app/" },
+  { student: "Xuanyi Meng", title: "Maybe", slides: "https://www.figma.com/deck/8IRe0z8PKKsZ7f1FtQYT23", app: "https://maybe-1vab.vercel.app/" },
+  { student: "Yi Pan (Ruby Pann)", title: "Senior Gigs", slides: "https://www.figma.com/deck/eDTSkiOw7ws7VpELi50TXG", app: "https://senior-gigs.vercel.app/#/jobs" },
+  { student: "Yiping Dong", title: "bitego", slides: "https://www.figma.com/deck/zftiKBHATJomLSkYqm8QMi", app: "https://bitego-chi.vercel.app" },
+  { student: "Yoonseo Yang (Eunice)", title: "Kerny", slides: "https://www.figma.com/deck/vuzuWJvr9Zly8aK0JYDk21", app: "https://type-check-azure.vercel.app" },
+  { student: "Yurou Zhou (Reign)", title: "Something.", slides: "https://www.figma.com/deck/28D25aHsSYMX1agMbFmnml", app: "https://something-git-main-prototype-for-master.vercel.app/" },
+  { student: "Zhongyunqi Meng (Aria)", title: "Snack Passport", slides: "https://www.figma.com/deck/aZhgzvCzH8YTZUSr7FoCDL", app: "https://snack-passport-ten.vercel.app/" },
+  { student: "Ziona Sober", title: "Breastfriend", slides: "https://www.figma.com/deck/9nKbKEtwXRBac9rfTLn4Xi", app: "https://testflight.apple.com/join/c6CdJnXn", appLabel: "TestFlight" },
+  { student: "Ziqing Huang (Lyra)", title: "Side Quest", slides: "https://www.figma.com/deck/RO8cAdDhaeqQbymkQDhvCz", app: "https://side-quest-five-blue.vercel.app/" },
+];

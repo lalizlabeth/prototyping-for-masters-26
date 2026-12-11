@@ -396,7 +396,7 @@ footer p {
 
 .work-views {
   display: flex;
-  gap: 1.5rem;
+  gap: 2.5rem;
   margin-bottom: -1px;
 }
 
@@ -575,6 +575,126 @@ footer p {
 }
 
 
+/* Final projects */
+.final-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.75rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.final-count {
+  margin: 0;
+  font-size: var(--text-small);
+  line-height: 1.6;
+}
+
+@media (max-width: 64rem) {
+  .final-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 40rem) {
+  .final-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+.final-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.final-image {
+  display: block;
+  aspect-ratio: 16 / 9;
+}
+
+.final-fallback {
+  position: absolute;
+  inset: 0;
+  display: none;
+  place-items: center;
+  padding: 1.5rem;
+  font-family: "Faculty Glyphic", sans-serif;
+  font-size: clamp(1.5rem, 2.6vw, 2.5rem);
+  line-height: 1.1;
+  text-align: center;
+}
+
+.final-image img {
+  z-index: 1;
+}
+
+.final-image.has-missing-preview .final-fallback {
+  display: grid;
+}
+
+
+.final-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  padding-top: 1rem;
+}
+
+.final-caption h3 {
+  margin: 0;
+  font-family: "Faculty Glyphic", sans-serif;
+  font-size: clamp(1.25rem, 1.8vw, 1.75rem);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.final-student {
+  margin: 0;
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--ink) 65%, var(--paper));
+}
+
+.final-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.final-action {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.65rem 0;
+  font-size: var(--text-small);
+  text-decoration: none;
+}
+
+.final-action + .final-action {
+  justify-content: flex-end;
+  padding-left: 1rem;
+}
+
+.final-actions > :first-child {
+  padding-right: 1rem;
+}
+
+a.final-action:hover,
+a.final-action:focus-visible {
+  font-style: italic;
+}
+
+.final-action.is-missing {
+  color: color-mix(in srgb, var(--ink) 45%, var(--paper));
+}
+
 .gallery-empty {
   grid-column: 1 / -1;
   padding: 3rem 0;
@@ -596,6 +716,7 @@ footer p {
 
   .work-views {
     width: 100%;
+    gap: 1.5rem;
     margin-bottom: 0;
     border-bottom: 1px solid var(--line);
   }
